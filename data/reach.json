@@ -15,5 +15,20 @@
     "tipSol": 0.003,
     "hidden": [],
     "coins": []
+  },
+  "coins": {
+    "Es3gJr2H4Mi1pujFGvcYTrCDG7i19w7BLi2j3hD8XbAn": {
+      "mint": "Es3gJr2H4Mi1pujFGvcYTrCDG7i19w7BLi2j3hD8XbAn",
+      "name": "tung",
+      "ticker": "TUNG",
+      "image": "https://ipfs.io/ipfs/bafkreic2tipdqxgr5njclnicz4puftxhoip2o6f42xuxuwbv67kzek54xi",
+      "website": "https://tung.com/",
+      "x": "https://x.com/Jayingee",
+      "adShare": 100,
+      "creator": "GZwX7qo2XGvGn4ERu4MgLi1JZ1JuqY77Fn3JsvbW9qHr",
+      "treasury": "5Bnph3dxiLfYtkqkQ5q88Kgh95xpLkWrTUc3QDZ8nJWZ",
+      "launched": "2026-11-30T21:49:48Z",
+      "signature": "5W2BD8kB5TbXPNMBZY3RMVkVkbvebP8K7eRHMnT7hubAbJK6HHwwNUuSV1ZFJoKRa5e4ujNf4DcGvqTDR3FwUqGB"
+    }
   }
 }
