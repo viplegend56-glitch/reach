@@ -144,7 +144,7 @@ Behind every page, the flowing lines slowly wave and the specks float upward and
 
 The explanations are pages of their own, opened from the tabs in the top bar: **How it works** (`#how`) and **Treasury** (`#treasury`). Links to pages that are gone (`#costs`, `#faq`, `#compare`, `#anatomy`, `#lineup`) open How it works. On a narrow screen the top bar has no room for them, so each of these pages has its own row of links and the phone's bottom bar has **Learn**.
 
-- **How it works** is one short page. It opens with "Most coins never leave crypto Twitter. REACH takes yours to the rest of the internet." Then it says 100% of creator fees are used for advertising and marketing, to expand every coin on the biggest platforms in the world, with the eight platform logos. Three short steps follow: Launch, Trade, Reach ("The treasury automatically spends them on advertising and marketing for your coin"), and a **Launch a coin** button.
+- **How it works** is one short page. It opens with "Most coins never leave crypto twitter. REACH takes yours to the rest of the internet." Then it says 100% of creator fees are used for advertising and marketing, to expand every coin on the biggest platforms in the world, with the eight platform logos. Three short steps follow: Launch, Trade, Reach ("The treasury automatically spends them on advertising and marketing for your coin"), and a **Launch a coin** button.
 - **Treasury** is a single card (see below).
 
 ### The Launch page

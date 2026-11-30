@@ -33,8 +33,11 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--topH) + 16px)}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--topH) + 16px);scrollbar-gutter:stable}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+/* short pages still put the footer at the bottom of the screen */
+main{flex:1 0 auto}
+.foot{flex:none}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
 button,input{font:inherit;color:inherit}
@@ -109,7 +112,7 @@ body.demo .top{top:var(--dbh,52px)}
 /* views */
 .view{display:none}
 body[data-view=home] #v-home,body[data-view=launch] #v-launch,body[data-view=explore] #v-explore,body[data-view=coin] #v-coin,body[data-view=info] #v-info{display:block;animation:vin .35s var(--ease)}
-@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes vin{from{transform:translateY(8px)}to{transform:none}}
 .pg{max-width:var(--max);margin:0 auto;padding:clamp(22px,3.50vw,45px) var(--side) clamp(56px,7.00vw,98px)}
 .lede{max-width:60ch;margin-top:16px;font-size:clamp(17px,1.35vw,19px);color:var(--ink-2)}
 .fine{font-size:14px;line-height:1.5;color:var(--ink-3)}
@@ -597,7 +600,7 @@ body[data-view=home] .foot{margin-top:0}
   <nav class="inav" aria-label="About REACH"><a href="#how" data-i="how">How it works</a><a href="#treasury" data-i="treasury">Treasury</a></nav>
 
   <section hidden class="sec hw" id="how" aria-labelledby="how-t">
-      <h2 id="how-t">Most coins never leave crypto Twitter.</h2>
+      <h2 id="how-t">Most coins never leave crypto twitter.</h2>
       <p class="lede">REACH takes yours to the rest of the internet.</p>
       <div class="hw-g">
         <article class="hw-ads">
@@ -976,7 +979,9 @@ function bgaStart(){
   if(bgaLive()&&!BGA.raf)BGA.raf=requestAnimationFrame(bgaFrame);
 }
 bgaSetup();
-addEventListener('resize',()=>{if(BGA.ok&&BGA.t0)bgaSize()});
+/* redraw at the new size as soon as the background's box changes (window size, or a scrollbar coming or going) */
+if(BGA.ok&&typeof ResizeObserver==='function')new ResizeObserver(()=>{if(BGA.t0){bgaSize();bgaDraw(performance.now())}}).observe($('.bg'));
+else addEventListener('resize',()=>{if(BGA.ok&&BGA.t0)bgaSize()});
 document.addEventListener('visibilitychange',bgaStart);
 RM.addEventListener?.('change',bgaStart);
 bgaStart();
