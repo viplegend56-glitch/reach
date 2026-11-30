@@ -32,7 +32,7 @@ Keep every file where it is: the pages look for their fonts, logos and settings 
 | Page | Address | What's on it |
 | --- | --- | --- |
 | Home | `/` | The headline, two buttons, the glowing REACH mark with the platform logos around it, REACH's coin with a Copy CA button (once its address is set), with the one-line footer just below the first screen |
-| Launch | `/#launch` | The launch form on its own, with the **Connect wallet** button |
+| Launch | `/#launch` | The launch form on the left. On the right, a preview of the coin (its picture, ticker and name) with the **Connect wallet** button, and a **Where creator fees go** bar |
 | Explore | `/#explore` | Every coin, one card each, with live market cap, 24h change and 24h volume. REACH's own coin is pinned first |
 | A coin | `/#coin-ID` | One coin's links, contract address, fee split and its ads |
 | Admin | `/admin.html` | The admin panel. Not linked from the site and hidden from search engines |
@@ -142,14 +142,24 @@ The top of the page is the headline, a **Launch a coin** button and an **Explore
 
 The explanations are pages of their own, opened from the tabs in the top bar: **How it works** (`#how`) and **Treasury** (`#treasury`). Links to pages that are gone (`#costs`, `#faq`, `#compare`, `#anatomy`, `#lineup`) open How it works. On a narrow screen the top bar has no room for them, so each of these pages has its own row of links and the phone's bottom bar has **Learn**.
 
-- **How it works** is one short page, marketing first. It opens with the problem (most coins never leave crypto Twitter, because nobody markets them to anyone else), then says REACH markets every coin: 100% of its creator fees pay for its ads, with the eight platform logos. Three short steps follow: launch, trade, advertise, and a **Launch a coin** button.
-- **Treasury** explains the treasury wallet (see below).
+- **How it works** is one short page. It opens with "Most coins never leave crypto Twitter. REACH takes yours to the rest of the internet." Then it says 100% of creator fees are used for advertising and marketing, to expand every coin on the biggest platforms in the world, with the eight platform logos. Three short steps follow: Launch, Trade, Reach, and a **Launch a coin** button.
+- **Treasury** is a single card (see below).
+
+### The Launch page
+
+The form is on the left. On the right is a **Preview** card that shows the coin's picture, ticker and name as they're typed. The picture is a "?" until one is chosen. The **Connect wallet** button (later **Launch $TICKER**) is in that card.
+
+Under it, **Where creator fees go** is one bar. With the ad share fixed at 100% it's full and reads "100% Advertising and marketing". If you open a range in the admin panel, a Fees box with a slider appears in the form and the bar follows it.
 
 ### The Treasury tab
 
-On pump.fun, a coin launched on REACH shows its ad share going to one wallet (the treasury wallet you set in the admin panel). People will ask about that, so the Treasury tab says what the treasury is, why part of a coin's fees shows as going to it, and what it does with them. It also shows the wallet itself: the full address, a Copy button and a Solscan link. It never shows a balance. The wallet card only appears once a treasury wallet is set.
+One card with three things:
 
-Nowhere else names the wallet. Two places say the creator fees go to "the REACH treasury" and link to the Treasury page: How it works step 2, and every launched coin's page. The launch form keeps it to one line: "100% of the creator fees your coin earns automatically go to buying its ads."
+- **Balance.** What the treasury wallet holds right now, read live from Solana by the server (`/api/site?r=treasury`, through `RPC_URL`). A dollar figure is added when a live SOL price can be read. If Solana can't be read it says **Unavailable**. It never shows a remembered or made-up number.
+- **Spent on ads.** The total of the `cost` of every ad listed in `reach.config.json` (see `ads` below), and how many ads that is. With no ads it reads "$0, No ads yet". Only write a `cost` you really paid.
+- **Wallet.** The full address, a Copy button and a Solscan link. Before a treasury wallet is set in the admin panel it reads "Not set yet".
+
+Nowhere else names the wallet. Two places say the creator fees go to "the REACH treasury" and link to the Treasury page: How it works step 2, and every launched coin's page.
 
 ## Explore's filters
 
@@ -211,7 +221,7 @@ The admin panel's settings override `launch.enabled`, `launch.url`, `launch.adSh
 
 ### `automation`
 
-Each switch says one part of the work runs by itself. How it works tags a step **Automatic** once its switches are on: Launch needs `launch`, Trade needs `fees`, and Advertise needs `fees`, `creative`, `placement` and `links`. While any is off, the page says the untagged steps are handled by the REACH team. Turn one on only when that part really runs by itself.
+Each switch says one part of the work runs by itself. How it works tags a step **Automatic** once its switches are on: Launch needs `launch`, Trade needs `fees`, and Reach needs `fees`, `creative`, `placement` and `links`. Turn one on only when that part really runs by itself.
 
 | Key | Step |
 | --- | --- |
@@ -240,16 +250,16 @@ Contract addresses to keep off Explore. The admin panel's **Hide** does the same
 One entry per ad that's live. Each shows as a card on its coin's page, with the link to the ad.
 
 ```json
-{ "coin": "kite", "platform": "x", "date": "2026-12-02", "url": "https://x.com/yourhandle/status/..." }
+{ "coin": "kite", "platform": "x", "date": "2026-12-02", "url": "https://x.com/yourhandle/status/...", "cost": 40 }
 ```
 
-`coin` is the coin's `id` (for a coin launched on the site, its contract address). `platform` is a platform `id`. `url` is the ad itself or its page in the platform's public ad library. `image` is optional. An ad without a `url` says "Link coming soon."
+`coin` is the coin's `id` (for a coin launched on the site, its contract address). `platform` is a platform `id`. `url` is the ad itself or its page in the platform's public ad library. `image` is optional. An ad without a `url` says "Link coming soon." `cost` is what the ad cost in US dollars; the Treasury page adds these up as **Spent on ads**. Leave it out if you don't know it, and never guess.
 
 ## Keeping it honest
 
 - A coin only shows as live, and only gets onto Explore, after Solana has confirmed its launch.
 - Market numbers are live from DexScreener or not shown at all. Sample coins never show any.
-- The example ads on the home page use REACH's own $REACH (or the ticker the visitor types), not other projects' coins, so nothing suggests another coin advertises through REACH.
+- The treasury balance is read live from Solana or shown as Unavailable. Spent on ads is only the costs you wrote down for real ads.
 - The home page names where ad budgets go. It never says an ad has run, and ad cards only appear once real ads are in the file. Keep the wording on the site from suggesting a partnership with the platforms.
 - Never add an ad that isn't live, and never put a made-up contract address, link or transaction in the file.
 
