@@ -14,6 +14,15 @@
     },
     "tipSol": 0.003,
     "hidden": [],
-    "coins": []
+    "coins": [
+      {
+        "mint": "CGEYuiXo5BHZRr9QNmdGz4DqXJ7UvWCP5jRCuFNgpump",
+        "id": "CGEYuiXo5BHZRr9QNmdGz4DqXJ7UvWCP5jRCuFNgpump",
+        "name": "Winston",
+        "ticker": "WINSTON",
+        "image": "https://cdn.dexscreener.com/cms/images/pX9M6D-Zl5nGRnPs?width=800&height=800&quality=95&format=auto",
+        "launched": "2026-11-30"
+      }
+    ]
   }
 }
