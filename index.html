@@ -252,7 +252,11 @@ a.adc-link:hover{background:var(--sky)}
 .hw h2{max-width:20ch}
 .hw .lede{max-width:52ch;font-size:clamp(19px,1.7vw,23px)}
 .hw-g{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:14px;margin-top:clamp(20px,2.4vw,32px);align-items:stretch}
-.hw-ads{display:flex;flex-direction:column;padding:clamp(22px,2.6vw,34px);border-radius:28px;background:linear-gradient(135deg,rgba(47,107,255,.42),rgba(24,48,140,.24));color:#fff}
+.hw-l{display:flex;flex-direction:column;gap:14px;min-width:0}
+.hw-pic{padding:clamp(22px,2.6vw,34px);border-radius:28px;background:var(--mist)}
+.hw-pic h3{font-size:clamp(22px,2vw,27px);line-height:1.08;letter-spacing:-.015em}
+.hw-pic p{max-width:40ch;margin-top:10px;color:var(--ink-2)}
+.hw-ads{flex:1 1 auto;display:flex;flex-direction:column;padding:clamp(22px,2.6vw,34px);border-radius:28px;background:linear-gradient(135deg,rgba(47,107,255,.42),rgba(24,48,140,.24));color:#fff}
 .hw-ads h3{font-size:clamp(26px,2.5vw,36px);line-height:1.02;letter-spacing:-.02em}
 .hw-ads p{max-width:34ch;margin-top:12px;font-size:clamp(17px,1.35vw,19px);color:rgba(235,242,255,.82)}
 .hw-pl{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(10px,1.5vw,20px);margin:auto 0;padding:26px 0 8px}
@@ -505,7 +509,7 @@ body.bga-on .bg svg{visibility:hidden}
 .demo-bar .btn:hover{background:#13205a;color:#fff}
 .btn-blue{background:linear-gradient(#3f7bff,#2456f0);color:#fff;box-shadow:0 0 0 1px rgba(150,190,255,.5),0 0 22px rgba(60,120,255,.55)}
 .card .btn-soft,.adc .btn-soft{background:var(--mist);color:var(--ink);box-shadow:none}
-.ft,.lb-r,.hw-st,.hw-ads,.tre,.rv,.wf,.lf fieldset,.stats div,.co-find,.seg,.wmenu,.wpick{box-shadow:inset 0 0 0 1px rgba(130,168,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ft,.lb-r,.hw-st,.hw-pic,.hw-ads,.tre,.rv,.wf,.lf fieldset,.stats div,.co-find,.seg,.wmenu,.wpick{box-shadow:inset 0 0 0 1px rgba(130,168,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .ft:hover,.lb-r:hover{box-shadow:inset 0 0 0 1px rgba(160,195,255,.5),0 0 34px -8px rgba(60,120,255,.6)}
 .wmenu,.wpick{background:rgba(10,22,74,.92)}
 .hcoin{background:rgba(14,32,104,.42);color:#fff;box-shadow:inset 0 0 0 1px rgba(140,178,255,.3),0 18px 44px -22px rgba(0,8,50,.9);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);--ink:#fff;--ink-3:#9fb0e0;--mist:rgba(120,160,255,.16)}
@@ -613,11 +617,17 @@ body[data-view=home] .foot{margin-top:0}
       <h2 id="how-t">Most coins never leave crypto twitter.</h2>
       <p class="lede">REACH takes yours to the rest of the internet.</p>
       <div class="hw-g">
+        <div class="hw-l">
+        <article class="hw-pic">
+          <h3>Your picture makes the ads.</h3>
+          <p>The picture you launch your coin with is used to make all of its advertisements, so pick a clear one.</p>
+        </article>
         <article class="hw-ads">
           <h3>REACH markets every coin.</h3>
           <p id="hw-share">100% of creator fees are used for advertising and marketing, to expand every coin on the biggest platforms in the world.</p>
           <ul class="hw-pl" id="hw-pl" aria-label="The platforms"></ul>
         </article>
+        </div>
         <ol class="hw-st">
           <li><b aria-hidden="true">1</b><div><h3>Launch</h3><p id="st1-p">Pick a name, a ticker and a picture. Your coin goes live on pump.fun.</p><span class="auto" data-auto="launch" hidden>Automatic</span></div></li>
           <li><b aria-hidden="true">2</b><div><h3>Trade</h3><p>Every buy and sell sends creator fees to <a class="tr-l" href="#treasury">the REACH treasury</a>.</p><span class="auto" data-auto="fees" hidden>Automatic</span></div></li>
