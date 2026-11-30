@@ -28,15 +28,15 @@
   --up:#3ddc97;--down:#ff6b81;
   --f:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --side:max(4.5vw,18px);--max:1160px;--topH:84px;
+  --side:max(4.5vw,18px);--max:1160px;--topH:84px;--fm:clamp(40px,6vw,90px);
   --ease:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.2,1.25,.35,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--topH) + 16px);scrollbar-gutter:stable}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
-/* short pages still put the footer at the bottom of the screen */
-main{flex:1 0 auto}
+/* every page puts the footer just below the first screen, like the home page, so it takes a little scrolling to reach */
+main{flex:1 0 auto;min-height:calc(100vh - 70px - var(--dbh,0px) - var(--fm));min-height:calc(100svh - 70px - var(--dbh,0px) - var(--fm))}
 .foot{flex:none}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
@@ -79,8 +79,8 @@ h1[tabindex="-1"]:focus,[tabindex="-1"]:not(button):focus{outline:none}
 .tlink{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border:0;border-radius:999px;background:none;font:600 15px/1 var(--f);text-decoration:none;color:var(--ink);cursor:pointer}
 .tlink:hover{background:var(--mist)}
 .tlink.on{background:var(--mist)}
-.tlink.tx{padding:0 12px}
-.tlink.tx img{width:17px;height:17px}
+.tlink.tx{width:42px;height:42px;min-height:0;padding:0;justify-content:center;border-radius:50%}
+.tlink.tx img{width:16px;height:16px}
 .t-launch{min-height:42px;padding:0 18px;font-size:15px}
 .wtop{position:relative}
 .wbtn{box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -137,15 +137,21 @@ body[data-view=home] #v-home,body[data-view=launch] #v-launch,body[data-view=exp
 .try .btn{height:60px;padding:0 26px;font-size:17px}
 .try-n{margin-top:12px;font-size:14px;color:rgba(255,255,255,.7)}
 .hero-ex{display:inline-flex;margin-top:22px;font-weight:700;color:#fff}
-.hcoin{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;width:max-content;max-width:100%;margin-top:28px;padding:8px 8px 8px 8px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 18px 40px -22px rgba(10,15,46,.55)}
-.hcoin-a{display:flex;align-items:center;gap:10px;text-decoration:none}
-.hcoin-art{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;background:var(--mist)}
+.hcoin{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin-top:28px;padding:9px 9px 9px 10px;border-radius:24px}
+.hcoin-a{display:flex;align-items:center;gap:12px;min-width:0;padding-right:4px;text-decoration:none;color:inherit}
+.hcoin-t{min-width:0;max-width:170px}
+.hcoin-t b,.hcoin-t small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hcoin .btn{flex:none}
+.hcoin.tight .hcoin-ca{display:none}
+.hcoin.tight .hcoin-t{max-width:none}
+.hcoin-art{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;background:var(--mist);box-shadow:0 0 0 1px rgba(170,200,255,.35),0 0 18px rgba(70,120,255,.35)}
 .hcoin-art img,.hcoin-art svg{width:100%;height:100%;object-fit:cover}
-.hcoin-t b{display:block;font:600 19px/1 var(--f);}
-.hcoin-t small{font-size:12.5px;color:var(--ink-3)}
-.hcoin-ca{padding:7px 11px;border-radius:999px;background:var(--mist);font-size:13px}
-.hcoin-cp{min-height:40px}
-@media (max-width:420px){.hcoin{border-radius:22px}.hcoin-ca{display:none}}
+.hcoin-t b{display:block;font:600 19px/1.05 var(--f)}
+.hcoin-t small{display:block;margin-top:3px;font-size:13px;color:var(--ink-3)}
+.hcoin-ca{align-self:stretch;display:flex;align-items:center;padding:0 12px 0 16px;border-left:1px solid rgba(140,178,255,.26);font-size:13.5px;letter-spacing:.02em;color:rgba(214,226,255,.82);white-space:nowrap}
+.hcoin .btn{min-height:44px;padding:0 16px;gap:8px}
+.hcoin .btn svg{width:16px;height:16px;flex:none}
+@media (max-width:520px){.hcoin{display:grid;grid-template-columns:1fr 1fr;width:100%}.hcoin-a{grid-column:1/-1}.hcoin-ca{display:none}.hcoin .btn{width:100%}}
 /* the mark, glowing inside two thin rings, with its reflection under it and the platforms riding the outer ring */
 .hero-vis{position:relative;display:grid;place-items:center;animation:phin 1s .15s var(--ease) both}
 @keyframes phin{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
@@ -454,7 +460,7 @@ input[type=file].vh:focus-visible+.dz-art{outline:3px solid var(--blue);outline-
 .wopt em{font-style:normal;font-size:13px;font-weight:700;color:var(--blue)}
 
 /* footer */
-.foot{margin-top:clamp(40px,6vw,90px);border-top:1px solid var(--line)}
+.foot{margin-top:var(--fm);border-top:1px solid var(--line)}
 .foot-in{max-width:var(--max);margin:0 auto;padding:26px var(--side) 34px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .f-nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto}
 .f-nav a{font-weight:600;font-size:15px;text-decoration:none;color:var(--ink-2)}
@@ -498,11 +504,11 @@ body.bga-on .bg svg{visibility:hidden}
 .btn-blue:hover{background:linear-gradient(#4b84ff,#2a5cf2);color:#fff}
 .demo-bar .btn:hover{background:#13205a;color:#fff}
 .btn-blue{background:linear-gradient(#3f7bff,#2456f0);color:#fff;box-shadow:0 0 0 1px rgba(150,190,255,.5),0 0 22px rgba(60,120,255,.55)}
-.card .btn-soft,.adc .btn-soft,.hcoin .btn-soft{background:var(--mist);color:var(--ink);box-shadow:none}
+.card .btn-soft,.adc .btn-soft{background:var(--mist);color:var(--ink);box-shadow:none}
 .ft,.lb-r,.hw-st,.hw-ads,.tre,.rv,.wf,.lf fieldset,.stats div,.co-find,.seg,.wmenu,.wpick{box-shadow:inset 0 0 0 1px rgba(130,168,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .ft:hover,.lb-r:hover{box-shadow:inset 0 0 0 1px rgba(160,195,255,.5),0 0 34px -8px rgba(60,120,255,.6)}
 .wmenu,.wpick{background:rgba(10,22,74,.92)}
-.hcoin{background:rgba(120,160,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(140,178,255,.3);--ink:#fff;--ink-3:#9fb0e0;--mist:rgba(120,160,255,.16)}
+.hcoin{background:rgba(14,32,104,.42);color:#fff;box-shadow:inset 0 0 0 1px rgba(140,178,255,.3),0 18px 44px -22px rgba(0,8,50,.9);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);--ink:#fff;--ink-3:#9fb0e0;--mist:rgba(120,160,255,.16)}
 .demo-bar{background:rgba(188,212,255,.94)}
 .bc-face,.auto{--volt:#d7ff3a}
 .foot .mark{font-size:15px}
@@ -510,7 +516,10 @@ body.bga-on .bg svg{visibility:hidden}
 .top-nav{flex:1;gap:2px;justify-content:flex-end}
 .tnav{display:flex;gap:2px;margin:0 auto}
 .tlink{white-space:nowrap}
-.top-nav>.tx{margin-right:6px}
+.top-nav>.tx{margin-right:8px;background:rgba(120,160,255,.12);box-shadow:inset 0 0 0 1px rgba(140,178,255,.32)}
+.top-nav>.tx:hover{background:rgba(120,160,255,.24)}
+.top-nav>.tx img{filter:invert(1)}
+@media (max-width:430px){.top-nav>.tx{width:36px;height:36px;margin-right:6px}.top .mark{gap:8px;font-size:15px;letter-spacing:.12em}}
 @media (max-width:700px){.tnav{display:none}}
 /* the hero fills the first screen; the one-line footer sits just below it */
 body[data-view=home] .hero-in{min-height:calc(100svh - 70px - var(--dbh,0px));padding-top:12px;padding-bottom:12px}
@@ -582,9 +591,10 @@ body[data-view=home] .foot{margin-top:0}
         <div class="hero-cta"><a class="btn btn-volt" href="#launch">Launch a coin <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-soft" href="#explore">Explore coins</a></div>
         <form class="try" id="try" hidden novalidate><input id="try-tk" maxlength="10" tabindex="-1" aria-hidden="true"></form>
         <div class="hcoin" id="hcoin" hidden>
-          <a class="hcoin-a" id="hcoin-a" href="#explore"><span class="hcoin-art" id="hcoin-art"></span><span class="hcoin-t"><b id="hcoin-tk"></b><small>On pump.fun</small></span></a>
+          <a class="hcoin-a" id="hcoin-a" href="#explore"><span class="hcoin-art" id="hcoin-art"></span><span class="hcoin-t"><b id="hcoin-tk"></b><small id="hcoin-nm"></small></span></a>
           <code class="hcoin-ca" id="hcoin-ca"></code>
-          <button type="button" class="btn btn-sm btn-blue hcoin-cp" id="hcoin-cp" data-copy="" data-label="Copy CA"><span>Copy CA</span></button>
+          <button type="button" class="btn btn-sm btn-soft hcoin-cp" id="hcoin-cp" data-copy="" data-label="Copy CA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg><span>Copy CA</span></button>
+          <a class="btn btn-sm btn-soft hcoin-ch" id="hcoin-ch" href="https://dexscreener.com/solana" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 19v-6M12 19V6M18 19v-9"/></svg><span>Chart</span></a>
         </div>
       </div>
       <div class="hero-vis" aria-hidden="true">
@@ -1030,12 +1040,17 @@ function renderCoins(){
 $('#co-q').addEventListener('input',e=>{cq=e.target.value;renderCoins()});
 const segPick=(id,key,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset[key]);$$('button',$(id)).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderCoins()});
 segPick('#co-sort','s',v=>{cs=v});segPick('#co-stage','f',v=>{cf=v});
-/* REACH's own coin on the front page: its picture, ticker and contract address, with a button that copies the address */
+/* the coin whose address is pasted in the admin panel, on the front page: its own picture, ticker, name and contract
+   address, all read from the chain, with Copy CA and its chart on DexScreener. Nothing about it is written in advance. */
 function renderHcoin(){
   const el=$('#hcoin'),a=!DEMO&&CFG.reachCoin,c=a?data().coins.find(x=>x.mint===a):null;
   el.hidden=!c;
-  if(c){const k=c.mint+'|'+c.ticker+'|'+(c.image||'');if(el.dataset.k!==k){el.dataset.k=k;$('#hcoin-a').href='#coin-'+c.mint;$('#hcoin-art').innerHTML=coinArt(c);$('#hcoin-tk').textContent='$'+c.ticker;const ca=$('#hcoin-ca');ca.textContent=c.mint.slice(0,4)+'…'+c.mint.slice(-4);ca.title=c.mint;$('#hcoin-cp').dataset.copy=c.mint}}
+  if(c){const k=c.mint+'|'+c.ticker+'|'+c.name+'|'+(c.image||'');if(el.dataset.k!==k){el.dataset.k=k;$('#hcoin-a').href='#coin-'+c.mint;$('#hcoin-art').innerHTML=coinArt(c);$('#hcoin-tk').textContent='$'+c.ticker;{const nm=$('#hcoin-nm'),n=String(c.name||'').trim();nm.textContent=n;nm.hidden=!n||n.toUpperCase()===String(c.ticker||'').toUpperCase()}const ca=$('#hcoin-ca');ca.textContent=c.mint.slice(0,4)+'…'+c.mint.slice(-4);ca.title=c.mint;$('#hcoin-cp').dataset.copy=c.mint;$('#hcoin-ch').href='https://dexscreener.com/solana/'+encodeURIComponent(c.mint);fitHcoin()}}
 }
+/* a long ticker or name drops the short address from the bar (Copy CA still has it) instead of cutting the ticker */
+function fitHcoin(){const el=$('#hcoin');if(!el||el.hidden)return;el.classList.remove('tight');const t=$('#hcoin-tk'),n=$('#hcoin-nm');if(!t.clientWidth)return;if(t.scrollWidth>t.clientWidth+1||(!n.hidden&&n.scrollWidth>n.clientWidth+1))el.classList.add('tight')}
+if(typeof ResizeObserver==='function')new ResizeObserver(()=>fitHcoin()).observe($('.hero-copy'));else addEventListener('resize',fitHcoin);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHcoin);
 function renderCoin(id,quiet){
   CUR=id;
   const el=$('#v-coin'),c=data().coins.find(x=>x.id===id||(x.mint&&x.mint===id));
