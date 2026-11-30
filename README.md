@@ -2,7 +2,7 @@
 
 The website for REACH, a Solana launchpad where a share of each coin's trading fees pays for that coin's ads on the biggest social platforms, and every ad that runs gets a public link.
 
-The site runs on Vercel: the pages, plus a small server in the `api` folder that launches coins on pump.fun and runs the admin panel. Nothing on the live site is made up. Explore lists coins launched on the site, REACH's own coin once you paste its contract address, and any coin you add from the admin panel.
+The pages are plain files that GitHub Pages serves at reachlaunch.xyz. A small server in the `api` folder runs on Vercel: it launches coins on pump.fun and runs the admin panel. Nothing on the live site is made up. Explore lists coins launched on the site, REACH's own coin once you paste its contract address, and any coin you add from the admin panel.
 
 ## What's in here
 
@@ -25,56 +25,66 @@ Keep every file where it is: the pages look for their fonts, logos and settings 
 | `favicon.svg`, `apple-touch-icon.png` | The REACH logo: the browser tab icon (also the logo in the top bar) and the phone home-screen icon |
 | `og.png` | The picture shown when someone shares the site |
 | `CNAME` | The site's domain, `reachlaunch.xyz`. The server reads it to know the site's address |
-| `.nojekyll` | Only used by GitHub Pages. Vercel ignores it |
+| `.nojekyll` | Tells GitHub Pages to serve the files exactly as they are |
 
 ## The pages
 
 | Page | Address | What's on it |
 | --- | --- | --- |
 | Home | `/` | The headline, two buttons, the glowing REACH mark with the platform logos around it, REACH's coin with a Copy CA button (once its address is set), with the one-line footer just below the first screen |
-| Launch | `/#launch` | A live preview of the coin's ad on the left, the launch form on the right, and the **Connect wallet** button |
+| Launch | `/#launch` | The launch form on its own, with the **Connect wallet** button |
 | Explore | `/#explore` | Every coin, one card each, with live market cap, 24h change and 24h volume. REACH's own coin is pinned first |
 | A coin | `/#coin-ID` | One coin's links, contract address, fee split and its ads |
 | Admin | `/admin.html` | The admin panel. Not linked from the site and hidden from search engines |
 
 On a phone, a tab bar at the bottom of the screen switches between Home, Explore and Launch.
 
-## Put it online with Vercel (once)
+## Put it online (once)
 
-Menu names on these sites change now and then, so a label may differ slightly.
+GitHub Pages serves the pages. Vercel runs the server in `api` (launches and the admin panel). Both use the same repository. Menu names on these sites change now and then, so a label may differ slightly.
 
-1. **Make the repository.** On GitHub, make a new repository for REACH (for example `reach`). Open **Add file**, **Upload files**, and drag in every file plus the `api` folder itself (drag the folder, not the files inside it, so GitHub keeps them in `api/`). Commit.
-2. **Make the project.** On <https://vercel.com>, click **Add New**, **Project**, and import the new repository. Leave the framework as **Other** and every build setting empty. Click **Deploy**.
-3. **Make a GitHub token.** On GitHub: your picture, **Settings**, **Developer settings**, **Personal access tokens**, **Fine-grained tokens**, **Generate new token**. Name it `REACH`. **Repository access**: Only select repositories, this repository. **Repository permissions**: **Contents**, Read and write. Generate and copy it. The site saves its settings and launched coins in `data/reach.json` in the repository with it.
-4. **Add the secrets.** In the Vercel project open **Settings**, **Environment Variables**, and add:
+1. **Make the repository.** On GitHub, make a new repository for REACH. Open **Add file**, **Upload files**, and drag in every file plus the `api` folder itself (drag the folder, not the files inside it, so GitHub keeps them in `api/`). Commit.
+2. **Turn on GitHub Pages.** In the repository open **Settings**, **Pages**. Under **Build and deployment** pick **Deploy from a branch**, the `main` branch and `/ (root)`, then **Save**.
+3. **Make the Vercel project.** On <https://vercel.com>, click **Add New**, **Project**, and import the same repository. Leave the framework as **Other** and every build setting empty. Click **Deploy**.
+4. **Make a GitHub token.** On GitHub: your picture, **Settings**, **Developer settings**, **Personal access tokens**, **Fine-grained tokens**, **Generate new token**. Name it `REACH`. **Repository access**: Only select repositories, this repository. **Repository permissions**: **Contents**, Read and write. Generate and copy it. The server saves its settings and launched coins in `data/reach.json` in the repository with it.
+5. **Add the secrets.** In the Vercel project open **Settings**, **Environment Variables**, and add:
 
    | Name | What to put |
    | --- | --- |
    | `ADMIN_PASSWORD` | A long password for the admin panel. Only you should know it |
-   | `GITHUB_TOKEN` | The token from step 3 |
+   | `GITHUB_TOKEN` | The token from step 4 |
    | `RPC_URL` | Your Solana mainnet RPC link, with its key in it (for Helius it looks like `https://mainnet.helius-rpc.com/?api-key=...`) |
    | `PINATA_JWT` | The JWT of a Pinata API key that can upload files (from <https://app.pinata.cloud>, **API Keys**) |
    | `SESSION_SECRET` | Optional. Any random text of 16 characters or more. Changing it logs the admin out everywhere |
    | `GITHUB_REPO` | Only if the Setup list asks for it: the repository as `owner/name` |
 
-   If you'd rather keep the data out of the repository, connect Upstash (Redis) from the project's **Storage** tab instead; the site uses it when it's there.
+   If you'd rather keep the data out of the repository, connect Upstash (Redis) from the project's **Storage** tab instead; the server uses it when it's there.
 
-5. **Redeploy** so the new settings take effect: **Deployments**, the newest one, the **…** menu, **Redeploy**.
-6. **Open the admin panel** at your Vercel address plus `/admin.html` and log in with `ADMIN_PASSWORD`. The **Setup** list shows a green **Done** next to each piece that's in place, and says how to fix anything missing.
-7. **Set the treasury and turn launches on** in the admin panel (see below).
+6. **Redeploy** so the new settings take effect: **Deployments**, the newest one, the **…** menu, **Redeploy**.
+7. **Open the admin panel** at your Vercel address (it opens straight to the admin panel) and log in with `ADMIN_PASSWORD`. Logging in also writes the server's address into `data/reach.json`, which is how the pages on GitHub Pages find the server. The **Setup** list shows a green **Done** next to each piece that's in place, and says how to fix anything missing.
+8. **Set the treasury and turn launches on** in the admin panel (see below).
 
 Keep these secrets in Vercel only. Never put them in a file, in the page, or in a chat.
 
 ### Your domain: reachlaunch.xyz
 
-1. In the Vercel project, open **Settings**, **Domains**, and add `reachlaunch.xyz`. If Vercel asks how to handle `www`, pick the option that sends `www.reachlaunch.xyz` to `reachlaunch.xyz`, so the plain address is the main one (the share picture is linked from it).
-2. At Porkbun, open **Domain Management**, then the domain's **DNS** records. Delete the records that point to `pixie.porkbun.com` (Porkbun's parking page; it won't let you add the new records while they're there). Then add the records the domain card in Vercel shows: the `A` record with **Host** left empty, and the `CNAME` with **Host** `www`.
-3. Once the card turns green, Vercel sets up HTTPS by itself.
-4. The `CNAME` file in this folder already holds `reachlaunch.xyz`, so the server knows the site's address: the admin panel's **Open the site** link goes there, and the server accepts the site at that address with and without `www`. If the domain ever changes, change that file (setting `SITE_URL` in Vercel to the new address does the same) and the two `reachlaunch.xyz` lines at the top of `index.html`.
+1. In the repository open **Settings**, **Pages**, type `reachlaunch.xyz` under **Custom domain** and **Save**.
+2. At Porkbun, open **Domain Management**, then the domain's **DNS** records. Delete any record that points to `pixie.porkbun.com` (Porkbun's parking page). Then add:
 
-Until the domain works, the site's own pages at the Vercel address work for checking things (`/index.html`); the Vercel address itself opens the admin panel.
+   | Type | Host | Answer |
+   | --- | --- | --- |
+   | `A` | leave empty | `185.199.108.153` |
+   | `A` | leave empty | `185.199.109.153` |
+   | `A` | leave empty | `185.199.110.153` |
+   | `A` | leave empty | `185.199.111.153` |
+   | `CNAME` | `www` | `viplegend56-glitch.github.io` |
 
-To update the site later, upload the changed files to the repository the same way. Vercel puts each commit live in about a minute.
+3. Back on the **Pages** settings, click **Check again** until the DNS check passes, then tick **Enforce HTTPS**. A brand-new domain can take up to an hour before the check passes.
+4. The `CNAME` file in this folder holds `reachlaunch.xyz`. GitHub Pages uses it for the domain, and the server reads it too, so it accepts launches from the site at that address with and without `www`, and the admin panel's **Open the site** link goes there. If the domain ever changes, change that file (setting `SITE_URL` in Vercel to the new address does the same) and the two `reachlaunch.xyz` lines at the top of `index.html`.
+
+The Vercel address opens the admin panel; the pages there (`/index.html`) work for checking things too.
+
+To update the site later, upload the changed files to the repository the same way. GitHub Pages and Vercel put each commit live in about a minute.
 
 ## The admin panel
 
@@ -130,28 +140,16 @@ A coin's picture is stored on IPFS, and the address the coin carries for it (`ip
 
 The top of the page is the headline, a **Launch a coin** button and an **Explore coins** button, next to the REACH mark glowing inside two thin rings. The eight platform logos sit on white tiles around the outer ring, which turns slowly; the logos always stay upright.
 
-The explanations are pages of their own, opened from the tabs in the top bar: **How it works** (`#how`, with the comparison at `#compare` and the example ad at `#anatomy`), **Calculator** (`#costs`), **Treasury** (`#treasury`) and **FAQ** (`#faq`). On a narrow screen the top bar has no room for them, so each of these pages has its own row of links and the phone's bottom bar has **Learn**. Under the hero, four cards lead to the same pages.
+The explanations are pages of their own, opened from the tabs in the top bar: **How it works** (`#how`) and **Treasury** (`#treasury`). Links to pages that are gone (`#costs`, `#faq`, `#compare`, `#anatomy`, `#lineup`) open How it works. On a narrow screen the top bar has no room for them, so each of these pages has its own row of links and the phone's bottom bar has **Learn**.
 
-- **How it works** is four steps in a row with a progress bar (they also play through on their own until you pick one): launch your coin, fees stack up on your coin, the fees buy its ads, people find your coin.
-- **What fees buy** is a calculator: slide between 1, 5, 10, 50, 100, 500 and 1,000 SOL of a coin's fees, and each platform shows about how many times that shows the ad, at today's SOL price.
-- **Why REACH** puts a normal launch and a REACH launch side by side.
-- **Ad proof** shows an example ad with its link, and what each part of it means.
+- **How it works** is one short page, marketing first. It opens with the problem (most coins never leave crypto Twitter, because nobody markets them to anyone else), then says REACH markets every coin: 100% of its creator fees pay for its ads, with the eight platform logos. Three short steps follow: launch, trade, advertise, and a **Launch a coin** button.
 - **Treasury** explains the treasury wallet (see below).
-- **Good to know** answers five common questions: what a launch costs, where a coin's ads show, who makes the ads, whether the split can change, and which wallets work.
 
 ### The Treasury tab
 
 On pump.fun, a coin launched on REACH shows its ad share going to one wallet (the treasury wallet you set in the admin panel). People will ask about that, so the Treasury tab says what the treasury is, why part of a coin's fees shows as going to it, and what it does with them. It also shows the wallet itself: the full address, a Copy button and a Solscan link. It never shows a balance. The wallet card only appears once a treasury wallet is set.
 
 Nowhere else names the wallet. Two places say the creator fees go to "the REACH treasury" and link to the Treasury page: How it works step 2, and every launched coin's page. The launch form keeps it to one line: "100% of the creator fees your coin earns automatically go to buying its ads."
-
-### What fees buy: how the estimates are worked out
-
-- The SOL price is read live in the visitor's browser from DexScreener. If it can't be read, the page says so and shows no estimates at all.
-- Times shown = dollars / price per 1,000 times shown. The prices used are in `index.html` in one line, `const CPM={youtube:10,tiktok:9,instagram:10,x:6}`: the usual 2026 price of showing a feed ad 1,000 times on each platform. Change the numbers there when prices move.
-- TikTok needs at least $50 a day (`TIK_MIN`), so a smaller amount shows "under its $50 a day minimum" instead of a number.
-
-These are estimates of ad prices, not a promise of what an ad will do, and each platform decides which ads it accepts.
 
 ## Explore's filters
 
@@ -195,7 +193,7 @@ Your X and Telegram, shown in the footer. Use a handle or a full link. Leave `nu
 
 ### `wording`
 
-`platformsLine` replaces the line under the calculator ("Each platform reviews ads and decides which ones it accepts."). `platformsHeading` isn't shown any more. Don't write that ads have run before they have.
+`platformsLine` and `platformsHeading` aren't shown any more. Don't write that ads have run before they have.
 
 ### `platforms`
 
@@ -213,7 +211,7 @@ The admin panel's settings override `launch.enabled`, `launch.url`, `launch.adSh
 
 ### `automation`
 
-Each switch adds an **Automatic** tag to a step under How it works. While any is off, the page says the untagged steps are handled by the REACH team. Turn one on only when that step really runs by itself.
+Each switch says one part of the work runs by itself. How it works tags a step **Automatic** once its switches are on: Launch needs `launch`, Trade needs `fees`, and Advertise needs `fees`, `creative`, `placement` and `links`. While any is off, the page says the untagged steps are handled by the REACH team. Turn one on only when that part really runs by itself.
 
 | Key | Step |
 | --- | --- |
