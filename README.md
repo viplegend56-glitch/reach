@@ -140,7 +140,7 @@ A coin's picture is stored on IPFS, and the address the coin carries for it (`ip
 
 The top of the page is the headline, a **Launch a coin** button and an **Explore coins** button, next to the REACH mark glowing inside two thin rings. The eight platform logos sit on white tiles around the outer ring, which turns slowly; the logos always stay upright.
 
-Behind it, the flowing lines and specks stay still. Each time the coin in the mark beats, a signal goes out from it across the page: you can't see the signal itself, only the light it sends along the lines and the specks flaring as it reaches them, so it spreads out from the coin. It only runs on the home page, pauses when the tab is hidden, and is off for anyone who has reduced motion turned on.
+Behind every page, the flowing lines slowly wave and the specks float upward and twinkle. It's drawn live over the same picture, starting from exactly how the still picture looks. It pauses when the tab is hidden, and anyone with reduced motion turned on gets the still picture instead.
 
 The explanations are pages of their own, opened from the tabs in the top bar: **How it works** (`#how`) and **Treasury** (`#treasury`). Links to pages that are gone (`#costs`, `#faq`, `#compare`, `#anatomy`, `#lineup`) open How it works. On a narrow screen the top bar has no room for them, so each of these pages has its own row of links and the phone's bottom bar has **Learn**.
 

@@ -474,9 +474,9 @@ body{background:radial-gradient(60% 50% at 78% 30%,rgba(24,62,190,.34),transpare
 .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .bg svg{position:absolute;inset:0;width:100%;height:100%}
 .bg .pts{animation:rise2 30s linear infinite alternate}
-.bg .sig{position:absolute;inset:0;width:100%;height:100%;display:none}
-body.sig-on[data-view=home] .bg .sig{display:block}
-body.sig-on[data-view=home] .bg .pts{visibility:hidden}
+.bg .bga{position:absolute;inset:0;width:100%;height:100%;display:none}
+body.bga-on .bg .bga{display:block}
+body.bga-on .bg svg{visibility:hidden}
 @keyframes rise2{from{transform:translateY(8px)}to{transform:translateY(-14px)}}
 .top{top:12px;height:58px;width:min(1120px,calc(100% - 24px));margin:12px auto 0;padding:0 9px 0 20px;border-radius:999px;background:rgba(14,32,104,.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(130,168,255,.3),0 14px 44px -20px rgba(0,8,50,.9)}
 .top.lined{box-shadow:inset 0 0 0 1px rgba(130,168,255,.3),0 14px 44px -20px rgba(0,8,50,.9)}
@@ -913,90 +913,73 @@ function renderOrbs(){
   el.innerHTML=l.map((p,i)=>`<span class="orb" style="--a:${(360*(i+.5)/n).toFixed(2)}deg;--ph:${ph.toFixed(3)}s"><span class="orb-d">${p.logo?`<img src="${esc(p.logo)}" alt="">`:`<span>${esc(p.name)}</span>`}</span></span>`).join('');
 }
 
-/* ---------- the home page background: every beat of the REACH coin sends a signal out across the page.
-   The lines don't move. The signal itself is never drawn; you only see it as light running along the lines and
-   the specks flaring as it reaches them. It's timed by the coin's own beat (the cob animation), so the two always
-   match. Home page only; nothing runs with reduced motion, in a hidden tab, or on the other pages. ---------- */
-const SIG={ok:false,raf:0,cv:null,g:null,lines:[],dots:[],paths:[],pulses:[],last:null,W:0,H:0,s:1,ox:0,oy:0,dpr:1};
-function sigSetup(){
+/* ---------- the background: the lines slowly wave and the specks float upward and twinkle. It's drawn on a canvas
+   over the same layout as the still picture (viewBox 1440x900, "slice"), and starts from exactly that picture, so
+   nothing jumps when it begins. The still picture stays for anyone with reduced motion. Pauses in a hidden tab. ---------- */
+const BGA={ok:false,raf:0,cv:null,g:null,lo:null,lg:null,lines:[],dots:[],W:0,H:0,s:1,ox:0,oy:0,dpr:1,t0:0,gr:null,lgr:null,blur:false};
+function bgaSetup(){
   const bg=$('.bg'),svg=$('.bg svg');if(!bg||!svg)return;
-  const cv=document.createElement('canvas');cv.className='sig';cv.setAttribute('aria-hidden','true');
-  const g=cv.getContext&&cv.getContext('2d');if(!g)return;
+  const cv=document.createElement('canvas'),lo=document.createElement('canvas');
+  const g=cv.getContext&&cv.getContext('2d'),lg=lo.getContext&&lo.getContext('2d');if(!g||!lg)return;
   const nums=d=>(String(d).match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
-  SIG.lines=[...svg.querySelectorAll('.wvs > path')].map(p=>{const n=nums(p.getAttribute('d')),pts=[];for(let i=0;i+1<n.length;i+=2)pts.push([n[i],n[i+1]]);return{pts,w:+p.getAttribute('stroke-width')||1,o:+p.getAttribute('opacity')||1}}).filter(l=>l.pts.length>1);
-  SIG.dots=[...svg.querySelectorAll('.pts circle')].map((c,i)=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),r:+c.getAttribute('r')||1.5,o:+c.getAttribute('opacity')||.3,ph:i*2.399}));
-  /* plus a scatter of faint dots, barely there until the signal reaches them (the same spots on every visit) */
-  let z=7;const rnd=()=>(z=(z*16807)%2147483647)/2147483647;
-  for(let i=0;i<70;i++)SIG.dots.push({x:rnd()*1440,y:60+rnd()*820,r:.7+rnd()*1.1,o:.05+rnd()*.08,ph:rnd()*9,q:1});
-  if(!SIG.lines.length)return;
-  bg.appendChild(cv);SIG.cv=cv;SIG.g=g;SIG.ok=true;
+  let z=11;const rnd=()=>(z=(z*16807)%2147483647)/2147483647;
+  BGA.lines=[...svg.querySelectorAll('.wvs > path')].map((p,i)=>{
+    const n=nums(p.getAttribute('d')),pts=[];for(let k=0;k+1<n.length;k+=2)pts.push([n[k],n[k+1]]);
+    /* two slow waves per line, each line at its own pace and in its own direction */
+    return{pts,w:+p.getAttribute('stroke-width')||1,o:+p.getAttribute('opacity')||1,
+      a1:16+rnd()*14,k1:6.2832/(760+rnd()*560),w1:(.16+rnd()*.14)*(i%2?1:-1),p1:rnd()*6.2832,
+      a2:6+rnd()*7,k2:6.2832/(300+rnd()*240),w2:(.26+rnd()*.2)*(i%3?-1:1),p2:rnd()*6.2832};
+  }).filter(l=>l.pts.length>1);
+  const dots=[...svg.querySelectorAll('.pts circle')].map(c=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),r:+c.getAttribute('r')||1.5,o:+c.getAttribute('opacity')||.3}));
+  for(let i=0;i<34;i++)dots.push({x:rnd()*1440,y:rnd()*900,r:.8+rnd()*1.4,o:.14+rnd()*.3});
+  BGA.dots=dots.map(d=>({...d,vy:6+d.r*5+rnd()*7,sa:5+rnd()*12,sf:.12+rnd()*.22,ph:rnd()*6.2832,tw:.5+rnd()*.9}));
+  if(!BGA.lines.length)return;
+  cv.className='bga';cv.setAttribute('aria-hidden','true');bg.appendChild(cv);
+  Object.assign(BGA,{cv,g,lo,lg,ok:true,blur:typeof lg.filter==='string'});
 }
-function sigSize(){
-  const r=$('.bg svg').getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=Math.max(1,r.width),H=Math.max(1,r.height);
-  SIG.dpr=dpr;SIG.W=W;SIG.H=H;SIG.cv.width=Math.round(W*dpr);SIG.cv.height=Math.round(H*dpr);
-  /* the same fit the background picture uses (viewBox 1440x900, "slice"), so the light lands exactly on the lines */
-  const s=Math.max(W/1440,H/900);SIG.s=s;SIG.ox=(W-1440*s)/2;SIG.oy=(H-900*s)/2;
-  SIG.paths=SIG.lines.map(l=>{const p=new Path2D();l.pts.forEach(([x,y],i)=>i?p.lineTo(SIG.ox+x*s,SIG.oy+y*s):p.moveTo(SIG.ox+x*s,SIG.oy+y*s));return{p,w:l.w*s,o:l.o}});
+function bgaSize(){
+  const r=$('.bg svg').getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=Math.max(1,r.width),H=Math.max(1,r.height),Q=4;
+  Object.assign(BGA,{dpr,W,H});BGA.cv.width=Math.round(W*dpr);BGA.cv.height=Math.round(H*dpr);
+  BGA.lo.width=Math.ceil(W/Q);BGA.lo.height=Math.ceil(H/Q);
+  const s=Math.max(W/1440,H/900);BGA.s=s;BGA.ox=(W-1440*s)/2;BGA.oy=(H-900*s)/2;
+  /* the lines' own colouring: clear at the ends, blue, then pale blue, across the width */
+  const grad=c=>{const x=c.createLinearGradient(BGA.ox-80*s,0,BGA.ox+1560*s,0);x.addColorStop(0,'rgba(47,107,255,0)');x.addColorStop(.3,'rgba(63,123,255,.7)');x.addColorStop(.62,'#9cc4ff');x.addColorStop(1,'rgba(47,107,255,0)');return x};
+  BGA.gr=grad(BGA.g);BGA.lgr=grad(BGA.lg);
 }
-function sigCoin(){
-  const c=$('.hm-mark:not(.hm-ref) .co');if(!c)return null;
-  const r=c.getBoundingClientRect(),b=$('.bg svg').getBoundingClientRect();
-  return r.width?{x:r.left+r.width/2-b.left,y:r.top+r.height/2-b.top}:null;
-}
-function sigBeat(now){
-  const c=$('.hm-mark:not(.hm-ref) .co'),a=c&&c.getAnimations?c.getAnimations().find(x=>x.animationName==='cob'):null;
-  let T=4200,t=now;
-  if(a&&typeof a.currentTime==='number'){t=a.currentTime;const d=a.effect&&a.effect.getComputedTiming?a.effect.getComputedTiming().duration:null;if(typeof d==='number'&&d>0)T=d}
-  return{k:Math.floor(t/T),ph:(t%T)/T};
-}
-function sigDraw(now){
-  const g=SIG.g,{W,H,s}=SIG,diag=Math.hypot(W,H);
-  g.setTransform(SIG.dpr,0,0,SIG.dpr,0,0);g.clearRect(0,0,W,H);
-  const live=[];
-  SIG.pulses=SIG.pulses.filter(p=>{
-    const r=(now-p.t)/1000*diag/6.4,a=Math.pow(Math.max(0,1-r/p.max),.75)*Math.min(1,r/120);
-    if(r>p.max)return false;if(a>.01)live.push({x:p.x,y:p.y,r,a});return true;
-  });
-  if(live.length){
-    for(const q of live){
-      const w=Math.max(60,85*s),gr=g.createRadialGradient(q.x,q.y,Math.max(0,q.r-w),q.x,q.y,q.r+w);
-      gr.addColorStop(0,'rgba(190,215,255,0)');gr.addColorStop(.5,'rgba(214,232,255,1)');gr.addColorStop(1,'rgba(190,215,255,0)');
-      g.strokeStyle=gr;g.lineCap='round';
-      for(const [k,al] of [[9,.12],[3.6,.32],[1.5,1]])for(const l of SIG.paths){g.globalAlpha=Math.min(1,al*Math.sqrt(l.o)*q.a);g.lineWidth=Math.max(1,l.w*k);g.stroke(l.p)}
-    }
-    /* the light fades out toward the ends of each line, the way the lines themselves do */
-    g.globalAlpha=1;g.globalCompositeOperation='destination-in';
-    const fx=g.createLinearGradient(SIG.ox-80*s,0,SIG.ox+1560*s,0);
-    fx.addColorStop(0,'rgba(0,0,0,0)');fx.addColorStop(.22,'rgba(0,0,0,.8)');fx.addColorStop(.4,'#000');fx.addColorStop(.86,'#000');fx.addColorStop(1,'rgba(0,0,0,0)');
-    g.fillStyle=fx;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
+function bgaDraw(now){
+  const t=(now-BGA.t0)/1000,u=Math.min(1,t/5),e=u*u*(3-2*u),{g,lg,s,ox,oy,W,H}=BGA,Q=4;
+  const paths=BGA.lines.map(l=>{const p=new Path2D();l.pts.forEach(([x,y],i)=>{const Y=oy+(y+e*(l.a1*Math.sin(x*l.k1+t*l.w1+l.p1)+l.a2*Math.sin(x*l.k2+t*l.w2+l.p2)))*s,X=ox+x*s;i?p.lineTo(X,Y):p.moveTo(X,Y)});return{p,l}});
+  /* the soft glow under the lines: drawn small and blurred, then scaled up */
+  lg.setTransform(1,0,0,1,0,0);lg.clearRect(0,0,BGA.lo.width,BGA.lo.height);lg.setTransform(1/Q,0,0,1/Q,0,0);
+  if(BGA.blur)lg.filter=`blur(${Math.max(.8,7*s/Q).toFixed(2)}px)`;
+  lg.strokeStyle=BGA.lgr;lg.lineCap='round';
+  for(const {p,l} of paths){lg.globalAlpha=l.o;lg.lineWidth=l.w*s*(BGA.blur?1.6:3.2);lg.stroke(p)}
+  if(BGA.blur)lg.filter='none';
+  g.setTransform(BGA.dpr,0,0,BGA.dpr,0,0);g.clearRect(0,0,W,H);
+  g.globalAlpha=.8;g.imageSmoothingEnabled=true;g.drawImage(BGA.lo,0,0,BGA.lo.width*Q,BGA.lo.height*Q);
+  g.strokeStyle=BGA.gr;g.lineCap='round';
+  for(const {p,l} of paths){g.globalAlpha=l.o;g.lineWidth=Math.max(.8,l.w*s);g.stroke(p)}
+  g.fillStyle='#9cc4ff';
+  for(const d of BGA.dots){
+    let y=d.y-d.vy*t;y=((y+20)%940+940)%940-20;
+    const x=d.x+e*d.sa*Math.sin(t*d.sf+d.ph);
+    g.globalAlpha=Math.min(1,d.o*(1+e*.45*Math.sin(t*d.tw+d.ph*1.3)));
+    g.beginPath();g.arc(ox+x*s,oy+y*s,Math.max(.6,d.r*s),0,6.2832);g.fill();
   }
   g.globalAlpha=1;
-  for(const d of SIG.dots){
-    const x=SIG.ox+d.x*s,y=SIG.oy+d.y*s+Math.sin(now/2100+d.ph)*3*s;
-    let lit=0;for(const q of live){const e=(Math.hypot(x-q.x,y-q.y)-q.r)/38;lit+=Math.exp(-e*e)*q.a}
-    lit=Math.min(1,lit);
-    const R=Math.max(.6,d.r*s)*(1+1.6*lit),A=Math.min(1,d.o*(.78+.22*Math.sin(now/1500+d.ph*1.7))+lit*(d.q?.75:.9));
-    if(lit>.04){const h=g.createRadialGradient(x,y,0,x,y,R*8);h.addColorStop(0,`rgba(156,196,255,${.55*lit})`);h.addColorStop(1,'rgba(156,196,255,0)');g.fillStyle=h;g.beginPath();g.arc(x,y,R*8,0,6.283);g.fill()}
-    g.fillStyle=lit>.35?`rgba(228,240,255,${A})`:`rgba(156,196,255,${A})`;g.beginPath();g.arc(x,y,R,0,6.283);g.fill();
-  }
 }
-const sigLive=()=>SIG.ok&&VIEW==='home'&&!document.hidden&&!RM.matches;
-function sigFrame(now){
-  SIG.raf=0;if(!sigLive())return;
-  const b=sigBeat(now);
-  if(SIG.last===null)SIG.last=b.ph>=.045?b.k:b.k-1;
-  if(b.k!==SIG.last&&b.ph>=.045&&b.ph<.6){SIG.last=b.k;const o=sigCoin();if(o){const m=Math.max(Math.hypot(o.x,o.y),Math.hypot(SIG.W-o.x,o.y),Math.hypot(o.x,SIG.H-o.y),Math.hypot(SIG.W-o.x,SIG.H-o.y));SIG.pulses.push({x:o.x,y:o.y,t:now,max:m+80})}}
-  sigDraw(now);SIG.raf=requestAnimationFrame(sigFrame);
+const bgaLive=()=>BGA.ok&&!document.hidden&&!RM.matches;
+function bgaFrame(now){BGA.raf=0;if(!bgaLive())return;bgaDraw(now);BGA.raf=requestAnimationFrame(bgaFrame)}
+function bgaStart(){
+  if(BGA.ok&&!RM.matches&&!BGA.t0){bgaSize();BGA.t0=performance.now();bgaDraw(BGA.t0)}
+  document.body.classList.toggle('bga-on',BGA.ok&&!RM.matches);
+  if(bgaLive()&&!BGA.raf)BGA.raf=requestAnimationFrame(bgaFrame);
 }
-function sigStart(){
-  document.body.classList.toggle('sig-on',SIG.ok&&!RM.matches);
-  if(!sigLive()||SIG.raf)return;
-  sigSize();SIG.last=null;SIG.pulses=[];SIG.raf=requestAnimationFrame(sigFrame);
-}
-sigSetup();
-addEventListener('resize',()=>{if(SIG.ok){sigSize();if(!SIG.raf)sigStart()}});
-document.addEventListener('visibilitychange',sigStart);
-RM.addEventListener?.('change',sigStart);
+bgaSetup();
+addEventListener('resize',()=>{if(BGA.ok&&BGA.t0)bgaSize()});
+document.addEventListener('visibilitychange',bgaStart);
+RM.addEventListener?.('change',bgaStart);
+bgaStart();
 
 /* ---------- how it works: an Automatic tag on each step that runs by itself ---------- */
 function renderAuto(){
@@ -1375,7 +1358,6 @@ function onView(){
   $$('[data-v]').forEach(a=>{const on=a.dataset.v===cur;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(TITLES[VIEW])document.title=TITLES[VIEW];
   if(VIEW!=='info')$$('[data-i]').forEach(a=>{a.classList.remove('on');a.removeAttribute('aria-current')});
-  sigStart();
 }
 function setView(v,then){
   if(v!==VIEW){VIEW=v;document.body.dataset.view=v;scrollTo({top:0,behavior:'instant'})}
