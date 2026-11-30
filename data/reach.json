@@ -1,3 +1,19 @@
 {
-  "api": "https://reach-flax-six.vercel.app"
+  "api": "https://reach-flax-six.vercel.app",
+  "cfg": {
+    "treasury": "B5TBmW8TxvCc43eHMCn68YSc96zH6WEF9bH34mWi1hBr",
+    "reachCoin": null,
+    "reachInfo": null,
+    "x": null,
+    "launchEnabled": true,
+    "adShare": {
+      "min": 100,
+      "max": 100,
+      "step": 5,
+      "default": 100
+    },
+    "tipSol": 0.003,
+    "hidden": [],
+    "coins": []
+  }
 }
