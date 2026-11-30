@@ -2,12 +2,8 @@
   "api": "https://reach-flax-six.vercel.app",
   "cfg": {
     "treasury": "B5TBmW8TxvCc43eHMCn68YSc96zH6WEF9bH34mWi1hBr",
-    "reachCoin": "FFGYqqDdULAQfjg1uUm1usfE8fJSLyKnVBpqZsPGpump",
-    "reachInfo": {
-      "name": "geeg",
-      "ticker": "GEEG",
-      "image": "https://cdn.dexscreener.com/cms/images/8p3OduWocRQYaa-h?width=800&height=800&quality=95&format=auto"
-    },
+    "reachCoin": null,
+    "reachInfo": null,
     "x": "https://x.com/reachdotxyz",
     "launchEnabled": true,
     "adShare": {
