@@ -140,16 +140,18 @@ A coin's picture is stored on IPFS, and the address the coin carries for it (`ip
 
 The top of the page is the headline, a **Launch a coin** button and an **Explore coins** button, next to the REACH mark glowing inside two thin rings. The eight platform logos sit on white tiles around the outer ring, which turns slowly; the logos always stay upright.
 
+Behind it, the flowing lines and specks stay still. Each time the coin in the mark beats, a signal goes out from it across the page: you can't see the signal itself, only the light it sends along the lines and the specks flaring as it reaches them, so it spreads out from the coin. It only runs on the home page, pauses when the tab is hidden, and is off for anyone who has reduced motion turned on.
+
 The explanations are pages of their own, opened from the tabs in the top bar: **How it works** (`#how`) and **Treasury** (`#treasury`). Links to pages that are gone (`#costs`, `#faq`, `#compare`, `#anatomy`, `#lineup`) open How it works. On a narrow screen the top bar has no room for them, so each of these pages has its own row of links and the phone's bottom bar has **Learn**.
 
-- **How it works** is one short page. It opens with "Most coins never leave crypto Twitter. REACH takes yours to the rest of the internet." Then it says 100% of creator fees are used for advertising and marketing, to expand every coin on the biggest platforms in the world, with the eight platform logos. Three short steps follow: Launch, Trade, Reach, and a **Launch a coin** button.
+- **How it works** is one short page. It opens with "Most coins never leave crypto Twitter. REACH takes yours to the rest of the internet." Then it says 100% of creator fees are used for advertising and marketing, to expand every coin on the biggest platforms in the world, with the eight platform logos. Three short steps follow: Launch, Trade, Reach ("The treasury automatically spends them on advertising and marketing for your coin"), and a **Launch a coin** button.
 - **Treasury** is a single card (see below).
 
 ### The Launch page
 
 The form is on the left. On the right is a **Preview** card that shows the coin's picture, ticker and name as they're typed. The picture is a "?" until one is chosen. The **Connect wallet** button (later **Launch $TICKER**) is in that card.
 
-Under it, **Where creator fees go** is one bar. With the ad share fixed at 100% it's full and reads "100% Advertising and marketing". If you open a range in the admin panel, a Fees box with a slider appears in the form and the bar follows it.
+Under it, **Where creator fees go** is one bar with a line under it: a dot, "Advertising and marketing" and 100%. With the ad share fixed at 100% the bar is full. If you open a range in the admin panel, a Fees box with a slider appears in the form and the bar follows it.
 
 ### The Treasury tab
 
