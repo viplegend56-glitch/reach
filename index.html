@@ -546,6 +546,12 @@ body[data-view=home] .foot{margin-top:0}
 #v-home{overflow:clip}
 @media (max-width:940px){.hm{width:min(82%,400px,calc(100svh - 250px))}}
 .hero-sub{text-wrap:balance}
+
+/* wallet menu: the address keeps its room beside Copy, and the connected pill and Log out are glass with white words until hovered */
+.wm-a .btn{width:auto;flex:none}
+.wm-a code{font-size:12.5px;color:#fff}
+.wbtn.on,#wm-out{background:rgba(120,160,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(140,178,255,.4)}
+.wbtn.on:hover,#wm-out:hover{background:#fff;color:var(--navy)}
 </style>
 </head>
 <body data-view="home">
@@ -569,7 +575,6 @@ body[data-view=home] .foot{margin-top:0}
       <div class="wmenu" id="wmenu" hidden>
         <p class="wm-h"><img id="wm-ic" alt="" hidden><span><b id="wm-n">Wallet</b><i>Connected</i></span></p>
         <p class="wm-a"><code id="wm-a"></code><button type="button" class="btn btn-sm btn-soft" id="wm-copy">Copy</button></p>
-        <a class="btn btn-sm btn-soft" id="wm-scan" target="_blank" rel="noopener">See it on Solscan</a>
         <button type="button" class="btn btn-sm" id="wm-out">Log out</button>
       </div>
     </div>
@@ -1271,7 +1276,7 @@ function renderWallet(){
     $('#wal-n').textContent=WAL.w.name;$('#wal-a').textContent=short;$('#wal-a').title=a;const ic=$('#wal-ic');ic.hidden=!WAL.w.icon;
     if(WAL.w.icon){ic.src=WAL.w.icon;bi.src=WAL.w.icon;mi.src=WAL.w.icon}
     $('#wbtn-t').textContent=short;wb.setAttribute('aria-label',`${WAL.w.name} wallet ${short}, connected. Open wallet menu`);
-    $('#wm-n').textContent=WAL.w.name;$('#wm-a').textContent=a;$('#wm-scan').href='https://solscan.io/account/'+a;
+    $('#wm-n').textContent=WAL.w.name;$('#wm-a').textContent=a;
   }else{$('#wbtn-t').textContent='Connect wallet';wb.setAttribute('aria-label','Connect wallet');wmClose()}
   applyLaunch();
 }

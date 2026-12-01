@@ -176,7 +176,7 @@ The top bar has a wallet button on every page, and the Launch page's button says
 - On a computer, an installed wallet shows **Detected** and connects with one click. One that isn't installed shows **Install** and opens its download page.
 - On a phone, each one shows **Open in app**, which opens the site inside that wallet's own browser.
 
-Once connected, the top bar shows the wallet's icon and a short address. Clicking it opens a menu with the full address, **Copy**, a Solscan link and **Log out**. The wallet reconnects by itself when the visitor comes back.
+Once connected, the top bar shows the wallet's icon and a short address. Clicking it opens a menu with the full address, **Copy** and **Log out**. The pill and Log out have white words on glass and turn white when hovered. The wallet reconnects by itself when the visitor comes back.
 
 What a visitor types on the Launch page stays on their device until they press Launch.
 
